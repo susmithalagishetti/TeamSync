@@ -3,7 +3,7 @@ import { io } from "socket.io-client";
 import API from "../services/api";
 import EditTaskModal from "./EditTaskModal";
 
-const socket = io("http://localhost:5000");
+const socket = io(import.meta.env.VITE_API_URL.replace("/api", ""));
 
 function TaskBoard({ refresh }) {
   const [tasks, setTasks] = useState([]);
